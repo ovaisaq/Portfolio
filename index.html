@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ovais Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Montserrat;
+scroll-behavior:smooth;
+}
+
+body{
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+padding:120px;
+background:black;
+}
+
+.intro{
+letter-spacing:4px;
+color:#aaa;
+margin-bottom:10px;
+}
+
+h1{
+font-size:90px;
+line-height:1.1;
+}
+
+.white{color:white;}
+
+.outline{
+-webkit-text-stroke:1px white;
+color:transparent;
+position: relative;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+.outline:hover {
+color: rgba(255, 255, 255, 0.9);
+text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 60px rgba(0, 234, 255, 0.5);
+transform: scale(1.05);
+}
+
+/* ALAM Popup */
+.alam-popup {
+  position: absolute;
+  top: 100%;
+  left: 80%;
+  transform: translateX(-50%) scale(0) rotateX(-90deg);
+  background: linear-gradient(135deg, rgba(0, 234, 255, 0.15) 0%, rgba(178, 0, 255, 0.15) 100%);
+  backdrop-filter: blur(10px);
+  padding: 15px 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(0, 234, 255, 0.4);
+  z-index: 100;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 40px rgba(0, 234, 255, 0.3), 0 0 80px rgba(178, 0, 255, 0.2);
+  pointer-events: none;
+  min-width: 180px;
+  margin-top: 10px;
+}
+
+.outline:hover .alam-popup {
+  transform: translateX(-50%) scale(1) rotateX(0deg);
+  animation: alamPopupGlow 1.5s ease-in-out infinite;
+}
+
+.alam-popup::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 20%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(135deg, rgba(0, 234, 255, 0.15) 0%, rgba(178, 0, 255, 0.15) 100%);
+  border-left: 1px solid rgba(0, 234, 255, 0.4);
+  border-top: 1px solid rgba(0, 234, 255, 0.4);
+}
+
+@keyframes alamPopupGlow {
+  0%, 100% {
+    box-shadow: 0 0 40px rgba(0, 234, 255, 0.3), 0 0 80px rgba(178, 0, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(0, 234, 255, 0.5), 0 0 100px rgba(178, 0, 255, 0.4);
+  }
+}
+
+.alam-popup-item {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0, 234, 255, 0.2);
+}
+
+.alam-popup-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.alam-popup-item h5 {
+  color: #00eaff;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.alam-popup-item span {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 400;
+  display: block;
+}
+
+.pink{
+color:#ff2d6f;
+text-shadow:0 0 20px #ff2d6f;
+}
+
+.role{
+margin-top:20px;
+font-size:18px;
+}
+
+.role span{
+color:#ff2d6f;
+}
+
+.scroll{
+position:absolute;
+bottom:30px;
+right:40px;
+font-size:12px;
+opacity:0.6;
+}
+
+/* ABOUT */
+
+.about{
+padding:120px;
+}
+
+.section-title{
+color:#ff2d6f;
+margin-bottom:40px;
+}
+
+.about-grid{
+display:flex;
+gap:80px;
+align-items:center;
+}
+
+/* Profile Image with Hover Effect */
+.profile-pic {
+  width: 300px;
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  z-index: 10;
+  background: transparent;
+}
+
+.profile-pic:hover {
+  transform: scale(1.05) rotate(2deg);
+  box-shadow: 0 0 40px rgba(255, 51, 102, 0.5), 0 0 80px rgba(255, 51, 102, 0.3);
+  z-index: 10;
+}
+
+.about-text h3{
+font-size:40px;
+margin-bottom:20px;
+}
+
+.about-text p{
+color:#aaa;
+max-width:500px;
+}
+
+.stats{
+display:flex;
+gap:60px;
+margin-top:30px;
+}
+
+.stats h4{
+font-size:40px;
+transition: color 0.3s ease;
+}
+
+/* Scroll-based color change for stats */
+.stats-pink {
+  color: #ff2d6f !important;
+}
+
+.stats-purple {
+  color: #ff2d6f !important;
+}
+
+/* PROJECTS */
+
+.projects{
+padding:120px;
+}
+
+.project-header{
+display:flex;
+justify-content:space-between;
+margin-bottom:40px;
+}
+
+.project-header h2{
+font-size:60px;
+}
+
+.project-header p{
+color:#a1a1a1;
+font-size:16px;
+letter-spacing:2px;
+margin-top:15px;
+}
+
+.view-projects-btn{
+color:#ff2d6f;
+text-decoration:none;
+font-size:14px;
+letter-spacing:2px;
+font-weight:600;
+padding:15px 40px;
+border:1px solid rgba(255,45,111,0.3);
+border-radius:5px;
+transition:all 0.3s ease;
+display:inline-block;
+overflow:hidden;
+cursor:pointer;
+margin-top:30px;
+}
+
+.view-projects-btn::before{
+content:'';
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,45,111,0.5),transparent);
+transition:left 0.5s ease;
+z-index:-1;
+}
+
+.view-projects-btn:hover{
+color:#ff2d6f;
+box-shadow:0 0 20px rgba(255,45,111,0.5);
+border-color:#ff2d6f;
+transform:translateX(10px);
+}
+
+.view-projects-btn:hover::before{
+left:100%;
+}
+
+/* Stat text color change on scroll */
+.stat-text{
+transition: color 0.3s ease;
+}
+
+.project-scroll{
+display:flex;
+flex-direction:column;
+gap:30px;
+padding:20px;
+max-height:900px;
+overflow-y:auto;
+scrollbar-width:thin;
+scrollbar-color:#B200FF #111;
+}
+
+.project-scroll::-webkit-scrollbar{
+width:8px;
+}
+
+.project-scroll::-webkit-scrollbar-track{
+background:#111;
+border-radius:10px;
+}
+
+.project-scroll::-webkit-scrollbar-thumb{
+background:linear-gradient(180deg,#B200FF,#ff2d6f);
+border-radius:10px;
+}
+
+.project{
+min-width:100%;
+transition:.4s;
+padding:20px;
+background:linear-gradient(135deg,rgba(178,0,255,0.1),rgba(255,45,111,0.1));
+border-radius:16px;
+border:1px solid rgba(178,0,255,0.2);
+}
+
+.project:hover{
+transform:scale(1.02);
+box-shadow:0 0 30px rgba(178,0,255,0.3);
+}
+
+.project img{
+width:100%;
+border-radius:12px;
+height:250px;
+object-fit:cover;
+}
+
+.project h3{
+font-size:24px;
+margin-top:15px;
+color:#fff;
+letter-spacing:1px;
+}
+
+.project p{
+color:#aaa;
+font-size:14px;
+margin-top:8px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.project p span{
+color:#B200FF;
+font-weight:600;
+}
+
+/* SKILLS */
+
+.skills{
+padding:150px 120px;
+background:black;
+overflow:hidden;
+}
+
+.small{
+color:#00eaff;
+letter-spacing:3px;
+margin-bottom:50px;
+}
+
+/* Moving Skills Strip Container */
+.skills-strip-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+/* Individual Skill Strip */
+.skill-strip {
+  display: flex;
+  align-items: center;
+  padding: 20px 0;
+  background: linear-gradient(90deg, rgba(0, 234, 255, 0.1) 0%, rgba(178, 0, 255, 0.1) 100%);
+  border-top: 1px solid rgba(0, 234, 255, 0.3);
+  border-bottom: 1px solid rgba(178, 0, 255, 0.3);
+  overflow: hidden;
+  position: relative;
+}
+
+.skill-strip::before,
+.skill-strip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 200px;
+  height: 100%;
+  z-index: 2;
+}
+
+.skill-strip::before {
+  left: 0;
+  background: linear-gradient(90deg, black, transparent);
+}
+
+.skill-strip::after {
+  right: 0;
+  background: linear-gradient(270deg, black, transparent);
+}
+
+/* Moving content */
+.skill-track {
+  display: flex;
+  gap: 60px;
+  white-space: nowrap;
+  transform: skewX(-10deg);
+}
+
+.skill-track.left-to-right {
+  animation: scrollLeft 25s linear infinite;
+}
+
+.skill-track.right-to-left {
+  animation: scrollRight 25s linear infinite;
+}
+
+.skill-item {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: white;
+  text-shadow: 0 0 20px currentColor;
+  transition: all 0.3s ease;
+}
+
+.skill-item:hover {
+  color: #00eaff;
+  text-shadow: 0 0 30px #00eaff, 0 0 60px #00eaff;
+}
+
+/* Different colors for each strip */
+.strip-1 .skill-item { color: #00eaff; }
+.strip-2 .skill-item { color: #B200FF; }
+.strip-3 .skill-item { color: #ff2d6f; }
+.strip-4 .skill-item { color: #00ff88; }
+
+/* Animation keyframes */
+@keyframes scrollLeft {
+  0% { transform: translateX(0) skewX(-10deg); }
+  100% { transform: translateX(-50%) skewX(-10deg); }
+}
+
+@keyframes scrollRight {
+  0% { transform: translateX(-50%) skewX(-10deg); }
+  100% { transform: translateX(0) skewX(-10deg); }
+}
+
+/* Pause on hover */
+.skill-strip:hover .skill-track {
+  animation-play-state: paused;
+}
+
+.skills-desc{
+margin-top:40px;
+max-width:300px;
+color:#00eaff;
+}
+
+/* CONTACT */
+
+.contact{
+padding:150px 120px;
+background:black;
+}
+
+.contact h2{
+font-size:90px;
+margin:20px 0;
+}
+
+.btn{
+display:flex;
+align-items:center;
+justify-content:flex-start;
+margin-bottom:40px;
+}
+
+.connect-btn{
+color:white;
+text-decoration:none;
+font-size:16px;
+letter-spacing:2px;
+font-weight:600;
+position:relative;
+padding:15px 40px;
+border:1px solid rgba(255,45,111,0.3);
+border-radius:5px;
+transition:all 0.3s ease;
+display:inline-block;
+overflow:hidden;
+cursor:pointer;
+}
+
+.connect-btn::before{
+content:'';
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,45,111,0.5),transparent);
+transition:left 0.5s ease;
+z-index:-1;
+}
+
+.connect-btn:hover{
+color:#ff2d6f;
+box-shadow:0 0 20px rgba(255,45,111,0.5);
+border-color:#ff2d6f;
+transform:translateX(10px);
+}
+
+.connect-btn:hover::before{
+left:100%;
+}
+
+.dot{
+height:8px;
+width:8px;
+background:#ff2d6f;
+display:inline-block;
+border-radius:50%;
+margin-left:10px;
+}
+
+.contact-box{
+display:flex;
+gap:30px;
+margin-top:60px;
+}
+
+.box{
+background:black;
+padding:25px;
+border-radius:10px;
+border:1px solid rgba(255,45,111,0.3);
+position:relative;
+transition:all 0.3s ease;
+overflow:hidden;
+}
+
+.box::before{
+content:'';
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,45,111,0.5),transparent);
+transition:left 0.5s ease;
+}
+
+.box:hover{
+color:#ff2d6f;
+box-shadow:0 0 20px rgba(255,45,111,0.5);
+border-color:#ff2d6f;
+transform:translateX(10px);
+}
+
+.box:hover::before{
+left:100%;
+}
+
+.social{
+display:flex;
+flex-direction:column;
+gap:20px;
+align-items:flex-start;
+margin-left:0;
+margin-top:0;
+}
+
+.social a{
+color:white;
+text-decoration:none;
+font-size:24px;
+position:relative;
+padding:12px;
+border:1px solid rgba(255,45,111,0.3);
+border-radius:50%;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:50px;
+height:50px;
+transition:all 0.3s ease;
+overflow:hidden;
+}
+
+.social a::before{
+content:'';
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,45,111,0.5),transparent);
+transition:left 0.5s ease;
+}
+
+.social a:hover{
+color:#ff2d6f;
+box-shadow:0 0 20px rgba(255,45,111,0.5);
+border-color:#ff2d6f;
+transform:translateX(10px);
+}
+
+.social a:hover::before{
+left:100%;
+}
+
+/* QR CODE POPUP */
+.qr-code{
+position:relative;
+}
+
+.qr-popup{
+position:absolute;
+top:100%;
+left:50%;
+transform:translateX(-50%) scale(0);
+background:rgba(0,0,0,0.95);
+color:#ff2d6f;
+padding:15px 25px;
+border-radius:8px;
+border:1px solid rgba(255,45,111,0.5);
+font-size:14px;
+letter-spacing:2px;
+font-weight:600;
+white-space:nowrap;
+z-index:100;
+transition:all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+box-shadow:0 0 20px rgba(255,45,111,0.4);
+pointer-events:none;
+margin-top:10px;
+}
+
+.qr-popup::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: rgba(0,0,0,0.95);
+  border-left: 1px solid rgba(255,45,111,0.5);
+  border-top: 1px solid rgba(255,45,111,0.5);
+}
+
+.qr-code:hover .qr-popup{
+transform:translateX(-50%) scale(1);
+animation:popupPulse 0.6s ease;
+}
+/* QR CODE POPUP */
+.qr-code{
+position:relative;
+}
+
+.qr-popup{
+position:absolute;
+top:-80px;
+left:50%;
+transform:translateX(-50%) scale(0);
+background:rgba(0,0,0,0.95);
+color:#ff2d6f;
+padding:15px 25px;
+border-radius:8px;
+border:1px solid rgba(255,45,111,0.5);
+font-size:14px;
+letter-spacing:2px;
+font-weight:600;
+white-space:nowrap;
+z-index:100;
+transition:all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+box-shadow:0 0 20px rgba(255,45,111,0.4);
+pointer-events:none;
+}
+
+.qr-code:hover .qr-popup{
+transform:translateX(-50%) scale(1);
+animation:popupPulse 0.6s ease;
+}
+
+@keyframes popupPulse {
+0% {
+  transform:translateX(-50%) scale(0);
+}
+50% {
+  transform:translateX(-50%) scale(1.1);
+}
+100% {
+  transform:translateX(-50%) scale(1);
+}
+}
+
+/* DATA ENGINEER POPUP */
+.data-engineer {
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+  transition: all 0.3s ease;
+  color: #ff2d6f;
+}
+
+.data-engineer:hover {
+  color: #B200FF;
+  text-shadow: 0 0 15px rgba(178, 0, 255, 0.6);
+}
+
+.data-engineer::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #B200FF;
+  transition: width 0.6s ease;
+}
+
+.data-engineer:hover::after {
+  width: 100%;
+}
+
+.skills-popup {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  background: rgba(0, 0, 0, 0.95);
+  padding: 10px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(178, 0, 255, 0.5);
+  z-index: 100;
+  transition: all 0.3s cubic-bezier(1.34, 1.0, 0.64, 1);
+  box-shadow: 0 0 30px rgba(178, 0, 255, 0.3);
+  pointer-events: none;
+  min-width: 100px;
+  margin-top: 6px;
+}
+
+.data-engineer:hover .skills-popup {
+  transform: translateX(-50%) scale(1);
+  animation: popupPulse 0.6s ease;
+}
+
+.skills-popup::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: rgba(0, 0, 0, 0.95);
+  border-left: 1px solid rgba(178, 0, 255, 0.5);
+  border-top: 1px solid rgba(178, 0, 255, 0.5);
+}
+
+.popup-category {
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(178, 0, 255, 0.3);
+}
+
+.popup-category:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.popup-category h5 {
+  color: #B200FF;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+.popup-category span {
+  color: #fff;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.scroll-down {
+  display: none;
+}
+
+.scroll-down span {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+}
+
+.scroll-down .arrow {
+  width: 24px;
+  height: 24px;
+  border-right: 2px solid rgba(255, 45, 111, 0.8);
+  border-bottom: 2px solid rgba(255, 45, 111, 0.8);
+  transform: rotate(45deg);
+  animation: scrollArrow 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes scrollArrow {
+  0% {
+    opacity: 0;
+    transform: rotate(45deg) translate(-5px, -5px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+}
+
+body{
+position:relative;
+overflow-x:hidden;
+}
+
+/* BACKGROUND CURSOR EFFECT */
+.cursor-glow{
+position:fixed;
+width:300px;
+height:300px;
+background:radial-gradient(circle, rgba(255, 51, 102, 0.6) 0%, rgba(255, 51, 102, 0.3) 40%, transparent 70%);
+border-radius:50%;
+pointer-events:none;
+z-index:1;
+filter:blur(60px);
+transform:translate(-50%, -50%);
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+
+<section class="hero">
+
+<div>
+
+<p class="intro">HELLO, I AM</p>
+
+<div>
+
+<h1>
+<span class="white" style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">OVAIS</span>
+<span class="outline" style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">ALAM
+  <div class="alam-popup">
+    <div class="alam-popup-item">
+      <h5>Full Name</h5>
+      <span>Ovais Alam Qureshi</span>
+    </div>
+    <div class="alam-popup-item">
+      <h5>Location</h5>
+      <span>India</span>
+    </div>
+    <div class="alam-popup-item">
+      <h5>Passion</h5>
+      <span>Coding & Data Engineer</span>
+    </div>
+  </div>
+</span>
+<br>
+<span class="pink" style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);">QURESHI</span>
+</h1>
+
+<p class="role">
+CREATIVE DEVELOPER & 
+<div class="data-engineer">DATA ENGINEER
+  <div class="skills-popup">
+    <div class="popup-category">
+      <h5>CLOUD</h5>
+      <span>AWS</span>
+    </div>
+    <div class="popup-category">
+      <h5>VISUALIZATION</h5>
+      <span>Power BI, Pandas</span>
+    </div>
+    <div class="popup-category">
+      <h5>TOOLS</h5>
+      <span>KAFKA, SPARK</span>
+    </div>
+    <div class="popup-category">
+      <h5>LANGUAGE</h5>
+      <span>JAVA, PYTHON</span>
+    </div>
+</div>
+</p>
+
+</div>
+
+<div class="scroll-down">
+  <span>Scroll</span>
+  <div class="arrow"></div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about">
+
+<h2 class="section-title">ABOUT</h2>
+
+<div class="about-grid">
+
+<img src="ovais.jpg" alt="Ovais Alam Qureshi" class="profile-pic">
+
+<div class="about-text">
+
+<h3>I BUILD DIGITAL EXPERIENCES THAT DEFY EXPECTATIONS.</h3>
+
+<p>
+Bridging the gap between robust engineering and avant-garde design.
+Crafting interactive systems and scalable applications.
+</p>
+
+<div class="stats">
+
+<div>
+<h4>Fresher</h4>
+<p class="stat-text">YEARS EXP.</p>
+</div>
+
+<div>
+<h4>5</h4>
+<p class="stat-text">PROJECTS</p>
+</div>
+
+</div>
+
+<a href="#projects" class="view-projects-btn">VIEW MY WORK</a>
+
+</div>
+
+</section>
+
+
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+
+<div class="project-header">
+<h2>PROJECTS</h2>
+<p>A CURATED SELECTION OF 
+    <br>MY RECENT PROJECTS</p>
+</div>
+
+<div class="project-scroll">
+
+<div class="project">
+<img src="forecast.png">
+<h3>VOLVO EICHER - SALES & OPERATIONS FORECASTING DASHBOARD </h3>
+<p>PROPHET | ARIMA <span>2026</span></p>
+</div>
+
+<div class="project">
+<img src="face.png">
+<h3>FACE & GAIT RECOGNITION SYSTEM</h3>
+<p>PYTHON | AI/ML <span>2025</span></p>
+</div>
+
+<div class="project">
+<img src="document.png">
+<h3>DOCUMENT READER WITH 3D AVATAR </h3><p>PYTHON | UNITY3D | LLM <span>2025</span></p>
+</div>
+
+<div class="project">
+<img src="voice.png">
+<h3>VOICE COLONING AND RECOGNITION MODEL</h3>
+<p> ML | NLP  <span>2025</span></p>
+</div>
+
+<div class="project">
+<img src="EXPENSE.png">
+<h3>EXPENSENSE APP</h3>
+<p>JAVA | JSP | SQL <span>2024</span></p>
+</div>
+
+</section>
+
+
+
+<!-- SKILLS -->
+
+<section class="skills">
+
+<p class="small">CORE EXPERTISE</p>
+
+<!-- Strip 1: Left to Right - Cyan -->
+<div class="skill-strip strip-1">
+  <div class="skill-track left-to-right">
+    <span class="skill-item">PYTHON</span>
+    <span class="skill-item">JAVA</span>
+    <span class="skill-item">TENSORFLOW</span>
+    <span class="skill-item">KERAS</span>
+    <span class="skill-item">PYTORCH</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="skill-item">PYTHON</span>
+    <span class="skill-item">JAVA</span>
+    <span class="skill-item">TENSORFLOW</span>
+    <span class="skill-item">KERAS</span>
+    <span class="skill-item">PYTORCH</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="skill-item">PYTHON</span>
+    <span class="skill-item">JAVA</span>
+    <span class="skill-item">TENSORFLOW</span>
+    <span class="skill-item">KERAS</span>
+    <span class="skill-item">PYTORCH</span>
+  </div>
+</div>
+
+<!-- Strip 2: Right to Left - Purple -->
+<div class="skill-strip strip-2">
+  <div class="skill-track right-to-left">
+    <span class="skill-item">PANDAS</span>
+    <span class="skill-item">OPENCV</span>
+    <span class="skill-item">SCIKIT LEARN</span>
+    <span class="skill-item">NUMPY</span>
+    <span class="skill-item">MATPLOTLIB</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="skill-item">PANDAS</span>
+    <span class="skill-item">OPENCV</span>
+    <span class="skill-item">SCIKIT LEARN</span>
+    <span class="skill-item">NUMPY</span>
+    <span class="skill-item">MATPLOTLIB</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="skill-item">PANDAS</span>
+    <span class="skill-item">OPENCV</span>
+    <span class="skill-item">SCIKIT LEARN</span>
+    <span class="skill-item">NUMPY</span>
+    <span class="skill-item">MATPLOTLIB</span>
+  </div>
+</div>
+
+<!-- Strip 3: Left to Right - Pink -->
+<div class="skill-strip strip-3">
+  <div class="skill-track left-to-right">
+    <span class="skill-item">LANGCHAIN</span>
+    <span class="skill-item">AGENTIC AI</span>
+    <span class="skill-item">AI ML</span>
+    <span class="skill-item">GEN AI</span>
+    <span class="skill-item">NLP</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="skill-item">LANGCHAIN</span>
+    <span class="skill-item">AGENTIC AI</span>
+    <span class="skill-item">ML AI</span>
+    <span class="skill-item">GEN AI</span>
+    <span class="skill-item">NLP</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="skill-item">LANGCHAIN</span>
+    <span class="skill-item">AGENTIC AI</span>
+    <span class="skill-item">ML AI</span>
+    <span class="skill-item">GEN AI</span>
+    <span class="skill-item">NLP</span>
+  </div>
+</div>
+
+<!-- Strip 4: Right to Left - Green -->
+<div class="skill-strip strip-4">
+  <div class="skill-track right-to-left">
+    <span class="skill-item">FAST API</span>
+    <span class="skill-item">APACHE SPARK</span>
+    <span class="skill-item">SPRING BOOT</span>
+    <span class="skill-item">KAFKA</span>
+    <span class="skill-item">HADOOP</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="skill-item">FAST API</span>
+    <span class="skill-item">APACHE SPARK</span>
+    <span class="skill-item">SPRING BOOT</span>
+    <span class="skill-item">KAFKA</span>
+    <span class="skill-item">HADOOP</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="skill-item">FAST API</span>
+    <span class="skill-item">APACHE SPARK</span>
+    <span class="skill-item">SPRING BOOT</span>
+    <span class="skill-item">KAFKA</span>
+    <span class="skill-item">HADOOP</span>
+  </div>
+</div>
+
+<p class="skills-desc">
+Constantly evolving. Always learning.
+Mastering the tools needed to build the future of the web.
+</p>
+
+</section>
+
+
+
+<!-- CONTACT -->
+
+<section class="contact">
+
+<p>WHAT'S NEXT?</p>
+
+<h2>
+LET'S BUILD<br>
+SOMETHING<br>
+EXTRAORDINARY
+</h2>
+
+<div class="btn">
+<a href="mailto:ovaisalam099@gmail.com" class="connect-btn">LETS CONNECT</a>
+</div>
+
+<div style="display:flex;gap:80px;align-items:flex-start;">
+
+<div class="contact-box">
+
+<div class="box">
+<p>EMAIL ID</p>
+<h4>ovaisalam099@gmail.com</h4>
+</div>
+
+<div class="box">
+<p>PHONE NO.</p>
+<h4>+91 7987667756</h4>
+</div>
+
+<div style="display:flex;gap:40px;align-items:center;">
+
+<div class="social">
+<a href="https://www.linkedin.com/in/ovais-alam-qureshi-971967393/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+<a href="https://twitter.com" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+<a href="https://instagram.com/alamsahab_1" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+</div>
+
+<div class="qr-code">
+<p style="font-size:12px;color:#aaa;margin-bottom:10px;letter-spacing:2px;">MY CV</p>
+<img src="qr-code.png" alt="CV QR Code" style="width:150px;height:150px;border:1px solid rgba(255,45,111,0.3);border-radius:8px;padding:8px;background:#111;cursor:pointer;">
+<div class="qr-popup">SCAN ME</div>
+
+</div>
+
+</section>
+
+
+
+<script>
+
+gsap.from(".intro",{y:40,opacity:0,duration:1})
+gsap.from("h1 span",{y:80,opacity:0,stagger:.2,duration:1})
+gsap.from(".role",{opacity:0,y:40,delay:1})
+
+gsap.from(".about-grid",{
+scrollTrigger:".about",
+y:100,
+opacity:5,
+duration:1
+})
+
+/*
+gsap.from(".project",{
+scrollTrigger:".projects",
+y:100,
+opacity:0,
+stagger:.2
+})
+*/
+
+gsap.from(".skills-text",{
+scrollTrigger:".skills",
+scale:.8,
+opacity:0,
+})
+
+gsap.from(".contact h2",{
+scrollTrigger:".contact",
+y:100,
+opacity:0,
+})
+
+</script>
+
+</body>
+
+<script>
+const cursorGlow = document.createElement('div');
+cursorGlow.classList.add('cursor-glow');
+document.body.appendChild(cursorGlow);
+
+let mouseX = 0;
+let mouseY = 0;
+let glowX = 0;
+let glowY = 0;
+
+const speed = 0.02;
+
+document.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+function animateGlow() {
+  glowX += (mouseX - glowX) * speed;
+  glowY += (mouseY - glowY) * speed;
+  
+  cursorGlow.style.left = glowX + 'px';
+  cursorGlow.style.top = glowY + 'px';
+  
+  requestAnimationFrame(animateGlow);
+}
+
+animateCursor();
+
+
+function animateCursor() {
+  animateGlow();
+}
+
+setTimeout(() => animateCursor(), 16);
+
+window.addEventListener('scroll', () => {
+  const aboutSection = document.querySelector('.about');
+  const contactSection = document.querySelector('.contact');
+  const statTexts = document.querySelectorAll('.stat-text');
+  
+  const scrollPos = window.scrollY;
+  const windowHeight = window.innerHeight;
+  
+  if (contactSection) {
+    const contactTop = contactSection.offsetTop;
+    
+    if (scrollPos >= contactTop - windowHeight/2) {
+      cursorGlow.style.background = 'radial-gradient(circle, rgba(255, 51, 102, 0.6) 0%, rgba(255, 51, 102, 0.3) 40%, transparent 70%)';
+      statTexts.forEach(text => {
+        text.style.color = '#ff2d6f';
+      });
+    } 
+    else if (aboutSection) {
+      const aboutTop = aboutSection.offsetTop;
+      
+      if (scrollPos >= aboutTop - windowHeight/2) {
+        cursorGlow.style.background = 'radial-gradient(circle, rgba(255, 51, 102, 0.6) 0%, rgba(255, 51, 102, 0.3) 40%, transparent 70%)';
+        statTexts.forEach(text => {
+          text.style.color = '#ff2d6f';
+        });
+      } else {
+        cursorGlow.style.background = 'radial-gradient(circle, rgba(255, 51, 102, 0.6) 0%, rgba(255, 51, 102, 0.3) 40%, transparent 70%)';
+        statTexts.forEach(text => {
+          text.style.color = 'white';
+        });
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
